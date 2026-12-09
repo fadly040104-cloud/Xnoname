@@ -33,7 +33,7 @@ li{margin:7px 0;color:#e1e7ef}
 li:before{content:"✓";color:#83d8e9;font-weight:900;margin-right:10px}
 .buy{width:100%;border:0;border-radius:10px;padding:13px 15px;color:white;font-weight:850;font-size:17px;background:linear-gradient(100deg,#1684d7,#20b8d5);cursor:pointer;box-shadow:0 4px 16px #1684d755}
 .featured .buy{background:linear-gradient(100deg,#8e43db,#b36be9,#20bfd9);color:#10151d}
-.buy:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.buy:hover{filter:brightness(1.12);transform:translateY(-1px)}.buy:disabled{opacity:.65;cursor:wait;transform:none}
 .payments{margin:32px auto 0;display:inline-block;border:1px solid #566170;background:#202832;border-radius:12px;padding:10px 16px;color:#dce3ec;font-size:14px}
 .foot{color:#8995a4;font-size:13px;margin-top:17px}
 .modal{display:none;position:fixed;inset:0;background:#05090dcc;z-index:10;overflow:auto;padding:24px 14px;align-items:center;justify-content:center}
@@ -107,10 +107,25 @@ input{width:100%;background:#0f1721;border:1px solid #465463;border-radius:9px;c
     <p class="muted" style="margin:12px 0 0">Nama pemilik rekening: <b>FADLY</b></p>
   </div>
   <div class="notice">Pastikan nama pemilik dan nomor rekening cocok dengan informasi resmi di aplikasi bank sebelum transfer. Setelah transfer, simpan bukti pembayaran untuk verifikasi admin. Jangan mengirim PIN, password, atau kode OTP kepada siapa pun.</div>
-  <label for="payer">Nama pengirim (opsional)</label><input id="payer" placeholder="Nama sesuai rekening pengirim">
+  <label for="payer">Nama pengirim</label><input id="payer" placeholder="Nama sesuai rekening pengirim">
   <label for="reference">Catatan / nomor referensi (opsional)</label><input id="reference" placeholder="Contoh: XNONAME-ORDER">
-  <div class="actions"><button class="secondary" onclick="closeCheckout()">KEMBALI</button><button class="buy" onclick="copyOrder()">SALIN DETAIL PESANAN</button></div>
+  <div class="actions"><button class="secondary" onclick="closeCheckout()">KEMBALI</button><button class="buy" onclick="sendOrder()">PILIH APLIKASI</button></div>
   <p class="muted" id="copyStatus" aria-live="polite" style="margin:12px 0 0"></p>
+  <p class="muted" style="font-size:12px">Setelah memilih aplikasi, periksa pesan lalu tekan tombol Kirim di aplikasi tersebut. Jangan masukkan data rahasia bank.</p>
+ </div>
+</div>
+
+<div class="modal" id="destinationModal" role="dialog" aria-modal="true" aria-labelledby="destinationTitle">
+ <div class="dialog">
+  <button class="close" onclick="closeDestinations()" aria-label="Tutup">×</button>
+  <h2 id="destinationTitle">KIRIM PESANAN MELALUI</h2>
+  <p class="muted">Pilih aplikasi. Pesan akan disiapkan, lalu Anda mengirimkannya sendiri.</p>
+  <div style="display:grid;gap:10px">
+   <button class="buy" onclick="sendVia('whatsapp')">WHATSAPP</button>
+   <button class="buy" onclick="sendVia('telegram')">TELEGRAM</button>
+   <button class="buy" onclick="sendVia('instagram')">INSTAGRAM</button>
+  </div>
+  <p class="muted" id="destinationStatus" aria-live="polite" style="margin:14px 0 0"></p>
  </div>
 </div>
 
@@ -168,21 +183,51 @@ async function copyAccount(){
   try{await copyText('901795466330');status.textContent='Nomor rekening berhasil disalin.'}
   catch(e){status.textContent='Salin nomor rekening secara manual: 901795466330'}
 }
-async function copyOrder(){
+function buildOrderMessage(){
+  const payer=document.getElementById('payer').value.trim();
+  const reference=document.getElementById('reference').value.trim();
+  return [
+    'PESANAN XNONAME',
+    '--------------------',
+    'Paket: '+selected.plan,
+    'Durasi: '+selected.duration,
+    'Total: '+money(selected.price),
+    'Nama pengirim: '+payer,
+    'Catatan: '+(reference || '-'),
+    '--------------------',
+    'Saya ingin konfirmasi pesanan ini.'
+  ].join('\n');
+}
+function sendOrder(){
   const status=document.getElementById('copyStatus');
-  const order=`XNONAME ORDER
-Paket: ${selected.plan}
-Durasi: ${selected.duration}
-Total: ${money(selected.price)}
-Bank: SeaBank
-No. rekening: 901795466330
-Nama pemilik rekening: FADLY
-Nama pengirim: ${document.getElementById('payer').value||'-'}
-Referensi: ${document.getElementById('reference').value||'-'}
-
-Mohon verifikasi pembayaran.`;
-  try{await copyText(order);status.textContent='Detail pesanan disalin. Kirim ke admin bersama bukti transfer.'}
-  catch(e){status.textContent='Penyalinan otomatis gagal. Silakan salin detail pesanan secara manual.'}
+  const payer=document.getElementById('payer').value.trim();
+  if(!selected.plan || !payer){
+    status.textContent='Isi nama pengirim terlebih dahulu.';
+    document.getElementById('payer').focus();
+    return;
+  }
+  status.textContent='';
+  document.getElementById('destinationModal').classList.add('open');
+}
+function closeDestinations(){
+  document.getElementById('destinationModal').classList.remove('open');
+}
+async function sendVia(channel){
+  const message=buildOrderMessage();
+  const encoded=encodeURIComponent(message);
+  if(channel==='whatsapp'){
+    window.open('https://wa.me/6283147493623?text='+encoded,'_blank','noopener');
+  }else if(channel==='telegram'){
+    window.open('https://t.me/share/url?url='+encodeURIComponent('https://t.me/TuanMudaNihon')+'&text='+encoded,'_blank','noopener');
+  }else if(channel==='instagram'){
+    try{
+      await copyText(message);
+      document.getElementById('destinationStatus').textContent='Pesan pesanan sudah disalin. Instagram akan dibuka; tempel pesan tersebut ke DM admin.';
+    }catch(e){
+      document.getElementById('destinationStatus').textContent='Instagram akan dibuka. Salin detail pesanan dari halaman ini jika diperlukan.';
+    }
+    window.open('https://www.instagram.com/paduka192_?lqvp=NXY3ZDltdGN2cXVr','_blank','noopener');
+  }
 }
 function toggleContacts(){
   const menu=document.getElementById('contactMenu');
@@ -191,8 +236,9 @@ function toggleContacts(){
   button.setAttribute('aria-expanded',String(open));
 }
 document.getElementById('checkout').addEventListener('click',e=>{if(e.target.id==='checkout')closeCheckout()});
+document.getElementById('destinationModal').addEventListener('click',e=>{if(e.target.id==='destinationModal')closeDestinations()});
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){closeCheckout();document.getElementById('contactMenu').classList.remove('open');document.getElementById('contactToggle').setAttribute('aria-expanded','false')}
+  if(e.key==='Escape'){closeCheckout();closeDestinations();document.getElementById('contactMenu').classList.remove('open');document.getElementById('contactToggle').setAttribute('aria-expanded','false')}
 });
 document.addEventListener('click',e=>{
   const wrap=document.querySelector('.contact-wrap');
