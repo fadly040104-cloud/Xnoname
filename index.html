@@ -7,40 +7,64 @@
 <title>XNONAME — Membership</title>
 <style>
 :root{--bg:#10151d;--panel:#1a222d;--muted:#aeb8c5;--cyan:#20c5e8;--purple:#a855f7;--line:#46515f}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 25%,#202b3a 0,#10151d 58%,#0c1118 100%);color:#f5f7fb;font:16px/1.5 Inter,system-ui,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 25%,#202b3a 0,#10151d 58%,#0c1118 100%);color:#f5f7fb;font:16px/1.5 Inter,system-ui,Arial,sans-serif}
 header{height:76px;border-bottom:1px solid #303a47;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1050px)/2));background:#111821d9;position:sticky;top:0;backdrop-filter:blur(12px);z-index:5}
-.brand{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:850;letter-spacing:-1px}.mark{font-size:40px;line-height:1;background:linear-gradient(120deg,#fff,#8e9bad 55%,#27d7ef);color:transparent;background-clip:text}
+.brand{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:850;letter-spacing:-1px}
+.mark{font-size:40px;line-height:1;background:linear-gradient(120deg,#fff,#8e9bad 55%,#27d7ef);color:transparent;background-clip:text}
 .status{font-size:13px;color:#79e4ad;border:1px solid #367b5b;background:#173b2c;padding:6px 13px;border-radius:20px}
-main{max-width:900px;margin:auto;padding:55px 20px 60px;text-align:center}
+main{max-width:900px;margin:auto;padding:55px 20px 90px;text-align:center}
 .hero-mark{font-size:clamp(130px,25vw,220px);font-weight:900;line-height:.95;letter-spacing:-18px;color:#e8edf5;text-shadow:5px 6px 0 #596779,0 0 32px #20c5e866;margin:0 auto 12px}
 h1{font-size:clamp(38px,7vw,58px);line-height:1;margin:0 0 12px;letter-spacing:-2px}
-.tagline{font-size:clamp(15px,2.5vw,22px);font-weight:750;margin:0}.sub{color:var(--muted);margin:4px 0 48px}
+.tagline{font-size:clamp(15px,2.5vw,22px);font-weight:750;margin:0}
+.sub{color:var(--muted);margin:4px 0 48px}
 h2{font-size:26px;margin:0 0 30px}
 .plans{display:grid;grid-template-columns:1fr;gap:28px;max-width:590px;margin:auto;text-align:left}
 .plan{position:relative;border:2px solid #566170;border-radius:18px;padding:27px 25px 24px;background:linear-gradient(145deg,#252e39d9,#141b25f2);box-shadow:0 12px 35px #0005}
 .plan.featured{border-color:#9b56e9;box-shadow:0 0 22px #9b56e955,0 12px 35px #0007;background:linear-gradient(120deg,#30213f,#182b3c)}
 .ribbon{position:absolute;right:-2px;top:-2px;background:linear-gradient(120deg,#a855f7,#20c5e8);padding:7px 16px;border-radius:0 15px 0 15px;font-size:11px;font-weight:900}
 .duration{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:#313b48;border:1px solid #657080;border-radius:20px;padding:3px 14px;font-size:12px;font-weight:800;white-space:nowrap}
-.plan h3{text-align:center;margin:0 0 4px;font-size:24px}.price{text-align:center;font-size:37px;font-weight:850;letter-spacing:-1px}.price small{font-size:17px;color:#c4ccd6;font-weight:600}.alt{text-align:center;color:var(--muted);font-size:13px;margin-top:-2px}
-ul{list-style:none;padding:0;margin:19px 0 23px}li{margin:7px 0;color:#e1e7ef}li:before{content:"✓";color:#83d8e9;font-weight:900;margin-right:10px}
+.plan h3{text-align:center;margin:0 0 4px;font-size:24px}
+.price{text-align:center;font-size:37px;font-weight:850;letter-spacing:-1px}
+.price small{font-size:17px;color:#c4ccd6;font-weight:600}
+.alt{text-align:center;color:var(--muted);font-size:13px;margin-top:-2px}
+ul{list-style:none;padding:0;margin:19px 0 23px}
+li{margin:7px 0;color:#e1e7ef}
+li:before{content:"✓";color:#83d8e9;font-weight:900;margin-right:10px}
 .buy{width:100%;border:0;border-radius:10px;padding:13px 15px;color:white;font-weight:850;font-size:17px;background:linear-gradient(100deg,#1684d7,#20b8d5);cursor:pointer;box-shadow:0 4px 16px #1684d755}
-.featured .buy{background:linear-gradient(100deg,#8e43db,#b36be9,#20bfd9);color:#10151d}.buy:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.featured .buy{background:linear-gradient(100deg,#8e43db,#b36be9,#20bfd9);color:#10151d}
+.buy:hover{filter:brightness(1.12);transform:translateY(-1px)}
 .payments{margin:32px auto 0;display:inline-block;border:1px solid #566170;background:#202832;border-radius:12px;padding:10px 16px;color:#dce3ec;font-size:14px}
 .foot{color:#8995a4;font-size:13px;margin-top:17px}
 .modal{display:none;position:fixed;inset:0;background:#05090dcc;z-index:10;overflow:auto;padding:24px 14px;align-items:center;justify-content:center}
-.modal.open{display:flex}.dialog{width:min(100%,510px);background:#18212c;border:1px solid #566170;border-radius:18px;padding:25px;box-shadow:0 20px 70px #000a;text-align:left;position:relative}
+.modal.open{display:flex}
+.dialog{width:min(100%,510px);background:#18212c;border:1px solid #566170;border-radius:18px;padding:25px;box-shadow:0 20px 70px #000a;text-align:left;position:relative}
 .close{position:absolute;right:16px;top:12px;border:0;background:transparent;color:#cbd5e1;font-size:27px;cursor:pointer}
-.dialog h2{text-align:left;margin:0 35px 4px 0;font-size:25px}.muted{color:var(--muted);font-size:14px;margin:0 0 20px}
+.dialog h2{text-align:left;margin:0 35px 4px 0;font-size:25px}
+.muted{color:var(--muted);font-size:14px;margin:0 0 20px}
 .summary{background:#222e3b;border:1px solid #465463;border-radius:12px;padding:14px;margin:15px 0}
-.summary-line{display:flex;justify-content:space-between;gap:12px}.summary strong{font-size:18px}
+.summary-line{display:flex;justify-content:space-between;gap:12px}
+.summary strong{font-size:18px}
 .bank{border:1px solid #2e91a8;background:#132c38;border-radius:12px;padding:16px;margin:16px 0}
-.bankname{font-weight:850;font-size:18px}.account{font-size:25px;font-weight:850;letter-spacing:1px;word-break:break-word;margin:8px 0}
+.bankname{font-weight:850;font-size:18px}
+.account{font-size:25px;font-weight:850;letter-spacing:1px;word-break:break-word;margin:8px 0}
 .copy{border:1px solid #5b7184;background:#263746;color:#fff;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer}
 .notice{font-size:13px;color:#c4ceda;background:#222b36;padding:12px;border-radius:9px}
-label{display:block;font-size:14px;margin:13px 0 6px;color:#dce4ee}input{width:100%;background:#0f1721;border:1px solid #465463;border-radius:9px;color:#fff;padding:12px;font:inherit}
-.actions{display:flex;gap:10px;margin-top:18px}.actions button{flex:1}
+label{display:block;font-size:14px;margin:13px 0 6px;color:#dce4ee}
+input{width:100%;background:#0f1721;border:1px solid #465463;border-radius:9px;color:#fff;padding:12px;font:inherit}
+.actions{display:flex;gap:10px;margin-top:18px}
+.actions button{flex:1}
 .secondary{background:#293543;color:#fff;border:1px solid #566170;border-radius:9px;padding:12px;font-weight:750;cursor:pointer}
+.contact-wrap{position:fixed;right:20px;bottom:22px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.contact-menu{display:none;min-width:215px;padding:10px;background:#18212cf5;border:1px solid #566170;border-radius:16px;box-shadow:0 15px 45px #0009}
+.contact-menu.open{display:grid;gap:8px}
+.contact-link{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:10px;color:#f5f7fb;text-decoration:none;background:#253140;font-weight:750}
+.contact-link:hover{background:#344457}
+.contact-link svg{width:21px;height:21px;flex:none}
+.contact-toggle{display:flex;align-items:center;gap:9px;border:0;border-radius:999px;padding:13px 18px;background:linear-gradient(110deg,#1684d7,#20bfd9);color:white;font-weight:850;box-shadow:0 7px 24px #0008;cursor:pointer}
+.contact-toggle svg{width:20px;height:20px}
 @media(min-width:720px){.plans{grid-template-columns:1fr 1fr;max-width:850px}.plan{padding:28px 24px}.hero-mark{margin-top:10px}}
+@media(max-width:420px){main{padding-top:40px}.contact-wrap{right:14px;bottom:16px}.contact-toggle{padding:12px 16px}}
 </style>
 </head>
 <body>
@@ -48,7 +72,7 @@ label{display:block;font-size:14px;margin:13px 0 6px;color:#dce4ee}input{width:1
 <main>
   <div class="hero-mark">X</div>
   <h1>XNONAME</h1>
-  <p class="tagline">PREMIUM GAME UTILITIES & MEMBERSHIP</p>
+  <p class="tagline">PREMIUM GAME UTILITIES &amp; MEMBERSHIP</p>
   <p class="sub">Instant Setup • Member Support • Regular Updates</p>
   <h2>CHOOSE YOUR PLAN</h2>
   <section class="plans">
@@ -67,29 +91,116 @@ label{display:block;font-size:14px;margin:13px 0 6px;color:#dce4ee}input{width:1
     </article>
   </section>
   <div class="payments">QRIS • SeaBank Transfer • E-Wallet</div>
-  <div class="foot">Pembayaran aman • Aktivasi setelah verifikasi admin • Hubungi support untuk bantuan</div>
+  <div class="foot">Pembayaran setelah konfirmasi • Aktivasi setelah verifikasi admin • Hubungi support untuk bantuan</div>
 </main>
+
 <div class="modal" id="checkout" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
  <div class="dialog">
   <button class="close" onclick="closeCheckout()" aria-label="Tutup">×</button>
   <h2 id="checkoutTitle">PEMBAYARAN</h2><p class="muted">Selesaikan transfer SeaBank untuk melanjutkan pesanan.</p>
   <div class="summary"><div class="summary-line"><span>Paket</span><strong id="chosenPlan">—</strong></div><div class="summary-line"><span>Total</span><strong id="chosenPrice">—</strong></div></div>
-  <div class="bank"><div class="bankname">SeaBank</div><div class="muted" style="margin:2px 0 0">Nomor rekening tujuan</div><div class="account" id="accountNo">901795466330</div><button class="copy" onclick="copyAccount()">SALIN NOMOR REKENING</button><p class="muted" style="margin:12px 0 0">Nama pemilik rekening: <b>[ISI NAMA PEMILIK REKENING]</b></p></div>
-  <div class="notice">Transfer tepat sesuai total pesanan. Setelah transfer, simpan bukti pembayaran dan kirim ke admin untuk verifikasi. Jangan mengirim PIN, password, atau kode OTP kepada siapa pun.</div>
+  <div class="bank">
+    <div class="bankname">SeaBank</div>
+    <div class="muted" style="margin:2px 0 0">Nomor rekening tujuan</div>
+    <div class="account" id="accountNo">901795466330</div>
+    <button class="copy" onclick="copyAccount()">SALIN NOMOR REKENING</button>
+    <p class="muted" style="margin:12px 0 0">Nama pemilik rekening: <b>FADLY</b></p>
+  </div>
+  <div class="notice">Pastikan nama pemilik dan nomor rekening cocok dengan informasi resmi di aplikasi bank sebelum transfer. Setelah transfer, simpan bukti pembayaran untuk verifikasi admin. Jangan mengirim PIN, password, atau kode OTP kepada siapa pun.</div>
   <label for="payer">Nama pengirim (opsional)</label><input id="payer" placeholder="Nama sesuai rekening pengirim">
   <label for="reference">Catatan / nomor referensi (opsional)</label><input id="reference" placeholder="Contoh: XNONAME-ORDER">
   <div class="actions"><button class="secondary" onclick="closeCheckout()">KEMBALI</button><button class="buy" onclick="copyOrder()">SALIN DETAIL PESANAN</button></div>
   <p class="muted" id="copyStatus" aria-live="polite" style="margin:12px 0 0"></p>
  </div>
 </div>
+
+<div class="contact-wrap">
+  <div class="contact-menu" id="contactMenu" aria-label="Pilihan kontak">
+    <a class="contact-link" href="https://www.instagram.com/paduka192_?lqvp=NXY3ZDltdGN2cXVr" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      Instagram
+    </a>
+    <a class="contact-link" href="https://wa.me/6283147493623?s=t" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z"/><path d="M9 9c.5 2 2 3.5 4 4l1-1 2 1c-.2 1.5-1.3 2-2.5 1.8-3.2-.7-5.6-3.1-6.2-6.2C7 7.4 7.5 6.5 9 6.5l1 2Z"/></svg>
+      WhatsApp
+    </a>
+    <a class="contact-link" href="https://t.me/TuanMudaNihon" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 4.2 18.4 19c-.2 1-1 1.2-1.8.7l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.3L6 12.6l-4.8-1.5c-1-.3-1-1 .2-1.5L20 2.8c.9-.3 1.8.2 1.6 1.4Z"/></svg>
+      Telegram
+    </a>
+  </div>
+  <button class="contact-toggle" id="contactToggle" aria-expanded="false" aria-controls="contactMenu" onclick="toggleContacts()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 21l1.5-4.5a8 8 0 1 1 16.5-5Z"/><path d="M8 11h8M8 15h5"/></svg>
+    PESAN
+  </button>
+</div>
+
 <script>
 let selected={plan:"",price:0,duration:""};
 const money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
-function checkout(plan,price,duration){selected={plan,price,duration};document.getElementById('chosenPlan').textContent=plan;document.getElementById('chosenPrice').textContent=money(price);document.getElementById('checkout').classList.add('open');document.body.style.overflow='hidden'}
-function closeCheckout(){document.getElementById('checkout').classList.remove('open');document.body.style.overflow=''}
-async function copyAccount(){try{await navigator.clipboard.writeText('901795466330');document.getElementById('copyStatus').textContent='Nomor rekening berhasil disalin.'}catch(e){document.getElementById('copyStatus').textContent='Salin nomor rekening: 901795466330'}}
-async function copyOrder(){let text=`XNONAME ORDER\nPaket: ${selected.plan}\nDurasi: ${selected.duration}\nTotal: ${money(selected.price)}\nBank: SeaBank\nNo. rekening: 901795466330\nNama pengirim: ${document.getElementById('payer').value||'-'}\nReferensi: ${document.getElementById('reference').value||'-'}\n\nMohon verifikasi pembayaran.`;try{await navigator.clipboard.writeText(text);document.getElementById('copyStatus').textContent='Detail pesanan disalin. Kirim ke admin bersama bukti transfer.'}catch(e){document.getElementById('copyStatus').textContent=text}}
+
+function checkout(plan,price,duration){
+  selected={plan,price,duration};
+  document.getElementById('chosenPlan').textContent=plan;
+  document.getElementById('chosenPrice').textContent=money(price);
+  document.getElementById('copyStatus').textContent='';
+  document.getElementById('checkout').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeCheckout(){
+  document.getElementById('checkout').classList.remove('open');
+  document.body.style.overflow='';
+}
+async function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    await navigator.clipboard.writeText(text);
+    return true;
+  }
+  const field=document.createElement('textarea');
+  field.value=text;field.style.position='fixed';field.style.opacity='0';
+  document.body.appendChild(field);field.select();
+  const ok=document.execCommand('copy');field.remove();
+  if(!ok) throw new Error('copy failed');
+  return true;
+}
+async function copyAccount(){
+  const status=document.getElementById('copyStatus');
+  try{await copyText('901795466330');status.textContent='Nomor rekening berhasil disalin.'}
+  catch(e){status.textContent='Salin nomor rekening secara manual: 901795466330'}
+}
+async function copyOrder(){
+  const status=document.getElementById('copyStatus');
+  const order=`XNONAME ORDER
+Paket: ${selected.plan}
+Durasi: ${selected.duration}
+Total: ${money(selected.price)}
+Bank: SeaBank
+No. rekening: 901795466330
+Nama pemilik rekening: FADLY
+Nama pengirim: ${document.getElementById('payer').value||'-'}
+Referensi: ${document.getElementById('reference').value||'-'}
+
+Mohon verifikasi pembayaran.`;
+  try{await copyText(order);status.textContent='Detail pesanan disalin. Kirim ke admin bersama bukti transfer.'}
+  catch(e){status.textContent='Penyalinan otomatis gagal. Silakan salin detail pesanan secara manual.'}
+}
+function toggleContacts(){
+  const menu=document.getElementById('contactMenu');
+  const button=document.getElementById('contactToggle');
+  const open=menu.classList.toggle('open');
+  button.setAttribute('aria-expanded',String(open));
+}
 document.getElementById('checkout').addEventListener('click',e=>{if(e.target.id==='checkout')closeCheckout()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCheckout()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeCheckout();document.getElementById('contactMenu').classList.remove('open');document.getElementById('contactToggle').setAttribute('aria-expanded','false')}
+});
+document.addEventListener('click',e=>{
+  const wrap=document.querySelector('.contact-wrap');
+  if(!wrap.contains(e.target)){
+    document.getElementById('contactMenu').classList.remove('open');
+    document.getElementById('contactToggle').setAttribute('aria-expanded','false');
+  }
+});
 </script>
-</body></html>
+</body>
+</html>
